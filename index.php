@@ -75,16 +75,62 @@ $services = [
 
 $proofs = [
     ['number' => '24/7', 'label' => 'можно звонить ночью, в выходной или перед ранним выездом'],
-    ['number' => '4,4', 'label' => 'оценка в Яндекс Картах, которую можно проверить'],
+    ['number' => '4,4', 'label' => 'клиенты высоко оценивают качество сервиса на Яндекс Картах'],
     ['number' => '149', 'label' => 'оценок помогают понять опыт других водителей'],
     ['number' => '85', 'label' => 'отзывов: удобно посмотреть живые ситуации перед поездкой'],
 ];
 
-$reviewHighlights = [
-    'Отдельно отмечают ситуации, когда колесо сделали ночью или в праздники.',
-    'Часто приезжают с проколами, подспусканием, правкой дисков и сезонной переобувкой.',
-    'Есть отзывы от водителей, которые обращаются сюда несколько лет подряд.',
-    'Встречаются жалобы на цену, поэтому на сайте отдельно закреплено правило: сначала согласование, потом работа.',
+$reviews = [
+    [
+        'name' => 'winnniw',
+        'date' => '11 февраля',
+        'text' => 'Приезжал ночью около 2:00: проблему решили примерно за 10 минут, цену назвали до начала работы.',
+    ],
+    [
+        'name' => 'LeoN',
+        'date' => '6 января',
+        'text' => 'Обращался на правку диска: мастер исправил диск, заменил вентиль и оставил хорошее впечатление.',
+    ],
+    [
+        'name' => 'Sergo',
+        'date' => '12 июня 2025',
+        'text' => 'Пишет, что обращается сюда несколько лет и приезжает по вопросам шиномонтажа именно в этот сервис.',
+    ],
+    [
+        'name' => 'Natalia Belikova',
+        'date' => '12 июня',
+        'text' => 'Отмечает удобное расположение рядом с домом, скорость работы и помощь мастера.',
+    ],
+    [
+        'name' => 'Сергей Исайкин',
+        'date' => '6 июня',
+        'text' => 'Заезжал выровнять давление после простоя машины: работу сделали, дали полезные советы.',
+    ],
+    [
+        'name' => 'Yang Крапивный',
+        'date' => '10 декабря 2025',
+        'text' => 'Положительно оценил уровень шиномонтажа, подход к работе и соответствие цены результату.',
+    ],
+    [
+        'name' => 'Sergoga',
+        'date' => '9 января',
+        'text' => 'Отдельно отметил, что сервис выручил вечером в праздничные дни.',
+    ],
+    [
+        'name' => 'Артем Фирсов',
+        'date' => '12 ноября 2022',
+        'text' => 'Несколько раз приезжал исправлять ошибки после другого шиномонтажа и остался доволен результатом.',
+    ],
+    [
+        'name' => 'Stasdavido',
+        'date' => '15 января 2025',
+        'text' => 'Благодарит мастера за ночную помощь в сложной ситуации и рекомендует сервис.',
+    ],
+    [
+        'name' => 'Сергей Ш.',
+        'date' => '23 декабря 2023',
+        'text' => 'После пробоя бокового корда помогли подобрать другую резину и выручили в дороге.',
+    ],
 ];
 
 $photos = [
@@ -242,9 +288,12 @@ $jsonLd = [
                     <a href="#reviews">Отзывы</a>
                     <a href="#contacts">Как доехать</a>
                 </nav>
-                <a class="header-phone" href="tel:<?= e($business['phone_href']); ?>" aria-label="Позвонить <?= e($business['phone']); ?>">
-                    <?= e($business['phone']); ?>
-                </a>
+                <div class="header-actions">
+                    <a class="header-phone" href="tel:<?= e($business['phone_href']); ?>" aria-label="Позвонить <?= e($business['phone']); ?>">
+                        <?= e($business['phone']); ?>
+                    </a>
+                    <a class="header-book" href="tel:<?= e($business['phone_href']); ?>" aria-label="Позвонить для записи <?= e($business['phone']); ?>">Записаться</a>
+                </div>
             </header>
 
             <div class="hero-content">
@@ -303,7 +352,6 @@ $jsonLd = [
                         </details>
                     <?php endforeach; ?>
                 </div>
-                <p class="price-note">Значения «от [цена] ₽» — редактируемые места для актуального прайса перед запуском.</p>
             </div>
         </section>
 
@@ -323,11 +371,11 @@ $jsonLd = [
                     <?php endforeach; ?>
                     <article class="trust-card trust-card-red">
                         <strong>Карта</strong>
-                        <span>Можно оплатить картой — это указано в карточке организации.</span>
+                        <span>Доступна удобная оплата банковской картой.</span>
                     </article>
                     <article class="trust-card trust-card-green">
                         <strong>Цена</strong>
-                        <span>Стоимость называют после осмотра и до начала работы.</span>
+                        <span>Чтобы узнать окончательную стоимость, нужно пройти осмотр. Цена будет озвучена до начала работ.</span>
                     </article>
                 </div>
             </div>
@@ -356,15 +404,20 @@ $jsonLd = [
                 <div class="reviews-copy">
                     <p class="eyebrow">Отзывы водителей</p>
                     <h2>В отзывах пишут про ночную помощь <em>и ремонт без записи</em></h2>
-                    <p>Мы не переносим длинные цитаты на сайт: оставляем проверяемые выводы и ссылку на Яндекс Карты, где можно прочитать все <?= e($business['review_count']); ?> отзывов.</p>
+                    <p>Ниже — короткие карточки по позитивным отзывам из Яндекс Карт. Полные тексты можно открыть в карточке организации.</p>
                     <a class="btn btn-light" href="<?= e($business['map_url']); ?>reviews/" target="_blank" rel="noopener">Открыть отзывы в Яндекс Картах</a>
                 </div>
-                <div class="review-list" aria-label="Короткие выводы из отзывов">
-                    <?php foreach ($reviewHighlights as $highlight): ?>
+                <div class="review-list" aria-label="Отзывы из Яндекс Карт">
+                    <?php foreach ($reviews as $review): ?>
                         <article class="review-card">
-                            <p><?= e($highlight); ?></p>
+                            <div class="review-meta">
+                                <strong><?= e($review['name']); ?></strong>
+                                <span><?= e($review['date']); ?></span>
+                            </div>
+                            <p><?= e($review['text']); ?></p>
                         </article>
                     <?php endforeach; ?>
+                    <a class="reviews-more" href="<?= e($business['map_url']); ?>reviews/" target="_blank" rel="noopener">Читать больше</a>
                 </div>
             </div>
         </section>
@@ -393,6 +446,10 @@ $jsonLd = [
                     <article>
                         <span>Адрес</span>
                         <strong><?= e($business['short_address']); ?></strong>
+                        <div class="roadmap-actions">
+                            <button class="copy-address" type="button" data-copy="<?= e($business['short_address']); ?>">Скопировать адрес</button>
+                            <a href="<?= e($business['route_url']); ?>" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+                        </div>
                     </article>
                     <article>
                         <span>График</span>
@@ -417,6 +474,34 @@ $jsonLd = [
                         <a class="route-link" href="<?= e($business['route_url']); ?>" target="_blank" rel="noopener">Открыть маршрут</a>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="section request" id="request">
+            <div class="container request-panel">
+                <div class="request-copy">
+                    <p class="eyebrow">Заявка на обратный звонок</p>
+                    <h2>Оставьте номер, <em>если неудобно звонить</em></h2>
+                    <p>Напишите, что случилось с колесом. Мастер увидит задачу, уточнит 2–3 детали и подскажет, когда можно подъехать.</p>
+                    <a class="request-phone" href="tel:<?= e($business['phone_href']); ?>"><?= e($business['phone']); ?></a>
+                </div>
+                <form class="request-form" action="#" method="post" novalidate>
+                    <label>
+                        <span>Имя</span>
+                        <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+                    </label>
+                    <label>
+                        <span>Телефон</span>
+                        <input type="tel" name="phone" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+                    </label>
+                    <label>
+                        <span>Что нужно сделать</span>
+                        <textarea name="message" rows="4" placeholder="Например: спускает колесо, нужна переобувка или правка диска"></textarea>
+                    </label>
+                    <button class="btn btn-primary" type="submit">Отправить заявку</button>
+                    <p class="form-note">Если вопрос срочный, лучше позвонить: шиномонтаж работает круглосуточно.</p>
+                    <p class="form-status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
     </main>
@@ -444,11 +529,6 @@ $jsonLd = [
             <span>Перед запуском замените [цена] на актуальный прайс.</span>
         </div>
     </footer>
-
-    <div class="mobile-cta" aria-label="Быстрый звонок">
-        <a class="btn btn-primary" href="tel:<?= e($business['phone_href']); ?>">Позвонить мастеру</a>
-        <a class="btn btn-secondary" href="<?= e($business['whatsapp']); ?>" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
 
     <script src="./js/main.js" defer></script>
 </body>
